@@ -1,4 +1,4 @@
-package io.cucumber.skeleton;
+package be.kdg.cucumber;
 
 import io.cucumber.java.en.Given;
 

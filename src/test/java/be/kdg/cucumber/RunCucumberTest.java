@@ -1,4 +1,4 @@
-package io.cucumber.skeleton;
+package be.kdg.cucumber;
 
 import org.junit.platform.suite.api.ConfigurationParameter;
 import org.junit.platform.suite.api.IncludeEngines;

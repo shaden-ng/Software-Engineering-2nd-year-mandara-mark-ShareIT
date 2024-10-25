@@ -1,4 +1,4 @@
-package be.kdg.cucumber;
+package be.kdg.shareIt;
 
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;

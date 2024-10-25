@@ -1,4 +1,4 @@
-package be.kdg.cucumber;
+package be.kdg.shareIt;
 
 import org.junit.platform.suite.api.ConfigurationParameter;
 import org.junit.platform.suite.api.IncludeEngines;

@@ -1,6 +1,7 @@
 package be.kdg.shareIt.domain.reservation;
 
 import be.kdg.shareIt.domain.user.User;
+import be.kdg.shareIt.domain.util.SharePoint;
 import be.kdg.shareIt.domain.util.TypeTransation;
 
 import java.time.LocalDateTime;
@@ -10,19 +11,19 @@ import java.util.Objects;
 public class Transaction {
 
     private TypeTransation typeTransation;
-    private double amount;
+    private SharePoint amount;
     private LocalDateTime time;
 
     private User borrower;
     private User provider;
 
-    public Transaction(TypeTransation typeTransation, double amount, LocalDateTime time) {
+    public Transaction(TypeTransation typeTransation, SharePoint amount, LocalDateTime time) {
         this.typeTransation = typeTransation;
         this.amount = amount;
         this.time = time;
     }
 
-    public Transaction(TypeTransation typeTransation, double amount, LocalDateTime time, User borrower, User provider) {
+    public Transaction(TypeTransation typeTransation, SharePoint amount, LocalDateTime time, User borrower, User provider) {
         this.typeTransation = typeTransation;
         this.amount = amount;
         this.time = time;
@@ -38,11 +39,11 @@ public class Transaction {
         this.typeTransation = typeTransation;
     }
 
-    public double getAmount() {
+    public SharePoint getAmount() {
         return amount;
     }
 
-    public void setAmount(double amount) {
+    public void setAmount(SharePoint amount) {
         this.amount = amount;
     }
 

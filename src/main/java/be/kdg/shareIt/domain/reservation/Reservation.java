@@ -2,6 +2,7 @@ package be.kdg.shareIt.domain.reservation;
 
 import be.kdg.shareIt.domain.transaction.Pickup;
 import be.kdg.shareIt.domain.transaction.Return;
+import be.kdg.shareIt.domain.transaction.Transaction;
 import be.kdg.shareIt.domain.user.Member;
 import be.kdg.shareIt.domain.util.ReservationStatus;
 import be.kdg.shareIt.domain.util.SharePoint;
@@ -20,6 +21,7 @@ public class Reservation {
     private List<Item> items;
     private Return returnItem;
     private Pickup pickupItem;
+    private List<Transaction> transactions;
 
     public Reservation(LocalDate pickupDateTime, LocalDate returnDateTime, ReservationStatus status, SharePoint cancellationFee, SharePoint rentPrice) {
         this.pickupDateTime = pickupDateTime;
@@ -94,6 +96,14 @@ public class Reservation {
         this.pickupItem = pickupItem;
     }
 
+    public List<Transaction> getTransactions() {
+        return transactions;
+    }
+
+    public void setTransactions(List<Transaction> transactions) {
+        this.transactions = transactions;
+    }
+
     @Override
     public String toString() {
         return "Reservation{" +
@@ -105,6 +115,7 @@ public class Reservation {
                 ", items=" + items +
                 ", returnItem=" + returnItem +
                 ", pickupItem=" + pickupItem +
+                ", transactions=" + transactions +
                 '}';
     }
 }

@@ -40,7 +40,7 @@ public class ReservationManager implements IReservationManager {
     }
 
     private void fillTransaction() {
-        this.transactions.add(new Transaction(TypeTransation.PURCHASE, 10, LocalDateTime.of(2024, 12, 30, 10, 25, 30), users.get(1), users.get(0)));
+        this.transactions.add(new Transaction(TypeTransation.PURCHASE, new SharePoint(10), LocalDateTime.of(2024, 12, 30, 10, 25, 30), users.get(1), users.get(0)));
     }
 
 

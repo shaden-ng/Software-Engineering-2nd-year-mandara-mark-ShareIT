@@ -4,6 +4,7 @@ import be.kdg.shareIt.BL.IReservationManager;
 import be.kdg.shareIt.BL.ReservationManager;
 import be.kdg.shareIt.domain.reservation.Reservation;
 import be.kdg.shareIt.domain.user.Member;
+import be.kdg.shareIt.domain.user.User;
 import be.kdg.shareIt.domain.util.Address;
 import be.kdg.shareIt.domain.util.SharePoint;
 import be.kdg.shareIt.ui.ReservationController;
@@ -16,11 +17,11 @@ public class main {
         IReservationManager reservationManager = new ReservationManager();
         ReservationController reservationController = new ReservationController(reservationManager);
 
-        List<Reservation> reservationsList = reservationController.giveNowReadyReservations(new Member(1, new SharePoint(100), new Address("AapjeStr", "21", "Hamme", "9220")), new Member(2, new SharePoint(1000000), new Address("IkBenRijkStr", "50", "Antwerpen", "2000")));
+        List<Reservation> reservationsList = reservationController.giveNowReadyReservations(new User(1, "Eveline", "eveline.persoon@echtpersoon.be"), new User(2, "Diederik", "diederik.nieuwpersoon@echtpersoon.be"));
 
-        System.out.printf("-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-\n");
+        System.out.print("\n-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-\n");
         System.out.println("Reservations:");
         reservationsList.forEach(System.out::println);
-        System.out.printf("-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-\n");
+        System.out.print("-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-\n");
     }
 }

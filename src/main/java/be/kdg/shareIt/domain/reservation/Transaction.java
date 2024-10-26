@@ -1,6 +1,6 @@
 package be.kdg.shareIt.domain.reservation;
 
-import be.kdg.shareIt.domain.user.Member;
+import be.kdg.shareIt.domain.user.User;
 import be.kdg.shareIt.domain.util.TypeTransation;
 
 import java.time.LocalDateTime;
@@ -13,8 +13,8 @@ public class Transaction {
     private double amount;
     private LocalDateTime time;
 
-    private Member borrower;
-    private Member provider;
+    private User borrower;
+    private User provider;
 
     public Transaction(TypeTransation typeTransation, double amount, LocalDateTime time) {
         this.typeTransation = typeTransation;
@@ -22,7 +22,7 @@ public class Transaction {
         this.time = time;
     }
 
-    public Transaction(TypeTransation typeTransation, double amount, LocalDateTime time, Member borrower, Member provider) {
+    public Transaction(TypeTransation typeTransation, double amount, LocalDateTime time, User borrower, User provider) {
         this.typeTransation = typeTransation;
         this.amount = amount;
         this.time = time;
@@ -54,19 +54,19 @@ public class Transaction {
         this.time = time;
     }
 
-    public Member getBorrower() {
+    public User getBorrower() {
         return borrower;
     }
 
-    public void setBorrower(Member borrower) {
+    public void setBorrower(User borrower) {
         this.borrower = borrower;
     }
 
-    public Member getProvider() {
+    public User getProvider() {
         return provider;
     }
 
-    public void setProvider(Member provider) {
+    public void setProvider(User provider) {
         this.provider = provider;
     }
 

@@ -4,6 +4,7 @@ package be.kdg.shareIt.ui;
 import be.kdg.shareIt.BL.IReservationManager;
 import be.kdg.shareIt.domain.reservation.Reservation;
 import be.kdg.shareIt.domain.user.Member;
+import be.kdg.shareIt.domain.user.User;
 
 import java.util.List;
 
@@ -15,7 +16,7 @@ public class ReservationController {
         this.reservationManager = reservationManager;
     }
 
-    public List<Reservation> giveNowReadyReservations(Member provider, Member borrower) {
+    public List<Reservation> giveNowReadyReservations(User provider, User borrower) {
         return reservationManager.giveNowReadyReservations(provider, borrower);
     }
 }

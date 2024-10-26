@@ -34,6 +34,10 @@ public class Member extends Role {
         this.geolocation = geolocation;
     }
 
+    public void setUser(User user) {
+        super.setUser(user);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

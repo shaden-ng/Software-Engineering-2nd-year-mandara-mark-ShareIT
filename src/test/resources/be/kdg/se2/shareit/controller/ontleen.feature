@@ -1,0 +1,57 @@
+Feature: gereedschap ontlenen
+  Een lijst met reservaties opvragen tussen aanbieder en ontlener voor de huidige dag.
+
+ Background: Testdata
+
+    Given gebruikers
+      | login    | sharepoints |
+      | Eveline  |        1000 |
+      | Diederik |        1000 |
+
+    Given gereedschapstypes
+      | naam                   | waarborg |
+      | Keukengereedschap      |       60 |
+      | Bouwgereedschap        |       40 |
+      | Tuingereedschap        |       50 |
+      | Werkkleding            |        5 |
+      | Geluidsinstallatie     |      400 |
+      | Lichtinstallatie       |      150 |
+
+
+
+    Given gereedschappen
+     |id| beschrijving       | type                   | dagPrijs | aankoop | huidig | eigenaar  |
+     |1 | Kettingzaag        | Tuingereedschap        |       10 |     180 |    140 | Eveline   |
+     |2 | Zaagbroek          | Werkkleding            |        2 |     200 |    150 | Eveline   |
+     |3 | Veiligheidshelm    | Werkkleding            |        1 |      50 |     10 | Eveline   |
+     |4 | Kettingzaag2       | Tuingereedschap        |       10 |     200 |    400 | Eveline   |
+     |5 | Keukenrobot        | Keukengereedschap      |       15 |    1000 |   1000 | Eveline   |
+     |6 | Klopboormachine    | Bouwgereedschap        |       15 |     480 |    200 | Eveline   |
+     |7 | PA Seismic         | Geluidsinstallatie     |      200 |    1000 |     90 | Diederik  |
+     |8 | Black strobo magic | Lichtinstallatie       |      200 |    1000 |     90 | Diederik  |
+    
+    Given gereedschapSets
+     |id| beschrijving       | type                   | eigenaar  |
+     |9 | Zaagkit            | Tuingereedschap        | Eveline   |
+    
+    Given gereedschapSetInhoud
+        |set | gereedschap  |
+        |  9 |           1  |
+        |  9 |           2  |
+        |  9 |           3  |
+
+
+    Given reservaties
+      | id | duur | vanaf      | gereedschap  | ontlener |
+      | 10 |    2 | 30-12-2024 |           7  | Eveline  |
+      | 1  |    3 | 15-12-2024 |           9  | Diederik |
+      | 2  |    4 | 15-12-2024 |           4  | Diederik |
+      | 3  |    2 | 17-12-2024 |           5  | Diederik |
+
+
+  Scenario: Toon af te halen gereedschap
+    Given today is "15-12-2024"
+    When "Eveline" aangeeft dat "Diederik" zijn reservaties wil ophalen
+    Then wordt een lijst met 2 reservaties getoond
+    And bevat de lijst reservatie 1
+    And bevat de lijst reservatie 2

@@ -9,8 +9,17 @@ public class Main {
 	public static void main(String[] args) {
 		ShareItFactory shareIt = new ShareItFactory();
 		DataLoader.loadReservations(shareIt.getReservatieService());
+
 		System.out.println("Afhaalbare reservaties: " + shareIt.getReservatieController().geefAfhaalbareReservaties("Eveline",
 			"Diederik",
 			LocalDate.of(2024, 12, 15)));
+
+
+		System.out.println(shareIt.getReservatieController().getReservatie(1));
+
+		shareIt.getReservatieController().registreerAfhaling(1);
+		System.out.println("Afhaling Geregistreerd");
+
+		System.out.println(shareIt.getReservatieController().getReservatie(1));
 	}
 }

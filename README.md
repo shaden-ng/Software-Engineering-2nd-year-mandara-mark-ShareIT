@@ -3,9 +3,8 @@
 
 * Mandara Perera
 * Shaden Ng
-* Tim Hofman
-* Thibeau Colman
 * Siebe De Vos
+* Alexander Van Puyenbroeck
 ---
 * Klasgroep: INF201
 * Academiejaar: 2024-2025

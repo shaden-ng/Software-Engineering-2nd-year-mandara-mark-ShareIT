@@ -109,7 +109,10 @@ public class Reservatie {
 		return 0.0; //TODO ;
 	}
 
-
+	public void addStatus(ReservatieStatus.Type type){
+		ReservatieStatus status = new ReservatieStatus(type);
+		history.add(status);
+	}
 
 	public ReservatieStatus.Type getStatusType() {
 		return getStatus().getType();

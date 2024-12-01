@@ -23,7 +23,11 @@ public class ReservatieController {
         return reservatieService.geefAfhaalbareReservaties(aanbieder, ontlener, datum);
     }
 
+    public void registreerAfhaling(long reservatieId) {
+        reservatieService.registreerAfhaling(reservatieId);
+    }
 
-
-
+    public Reservatie getReservatie(long reservatieId) {
+        return reservatieService.getReservatie(reservatieId);
+    }
 }

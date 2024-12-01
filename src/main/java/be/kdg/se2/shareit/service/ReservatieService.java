@@ -2,6 +2,7 @@ package be.kdg.se2.shareit.service;
 
 
 import be.kdg.se2.shareit.domain.reservatie.Reservatie;
+import be.kdg.se2.shareit.domain.reservatie.ReservatieStatus;
 import be.kdg.se2.shareit.persistence.ReservatieRepository;
 
 import java.time.LocalDate;
@@ -22,8 +23,20 @@ public class ReservatieService {
 		return reservatieRepository.geefAfhaalbareReservaties( aanbiederId,  ontlenerId,  date);
 	}
 
+	public void registreerAfhaling(long reservatieId) {
+		Reservatie reservatie = reservatieRepository.readReservatie(reservatieId);
+
+		reservatie.addStatus(ReservatieStatus.Type.AFGEHAALD);
+
+		reservatieRepository.updateReservatie(reservatie);
+	}
+
 	public void add(Reservatie rsv) {
 		reservatieRepository.insert(rsv.getReservatieId(),rsv);
+	}
+
+	public Reservatie getReservatie(long reservatieId) {
+		return reservatieRepository.readReservatie(reservatieId);
 	}
 
 }

@@ -62,14 +62,14 @@ public class Transactie {
     public void addReservatieTransacties(Reservatie r, ReservatieStatus.Type type) {
         switch (type) {
             case AFGEHAALD:
-                this.addLijn(r, ReservatieTransactieLijn.Type.HUUR, r.getPrijs());
-                this.addLijn(r, ReservatieTransactieLijn.Type.WAARBORG, r.getWaarborg());
+                this.addLijn(r, OntleningTransactieLijn.Type.HUUR, r.getPrijs());
+                this.addLijn(r, OntleningTransactieLijn.Type.WAARBORG, r.getWaarborg());
                 break;
             case ANNULATIE_AANBIEDER:
-                this.addLijn(r, ReservatieTransactieLijn.Type.ANNULATIE, - r.getAnnulatieVergoeding());
+                this.addLijn(r, OntleningTransactieLijn.Type.ANNULATIE, - r.getAnnulatieVergoeding());
                 break;
             case ANNULATIE_ONTLENER:
-                this.addLijn(r, ReservatieTransactieLijn.Type.ANNULATIE, r.getAnnulatieVergoeding());
+                this.addLijn(r, OntleningTransactieLijn.Type.ANNULATIE, r.getAnnulatieVergoeding());
                 break;
             default:
 				//TODO: Log error situation
@@ -77,8 +77,8 @@ public class Transactie {
         }
     }
 
-    private void addLijn(Reservatie r, ReservatieTransactieLijn.Type transactieLijnType, double bedrag) {
-        this.addLijn(new ReservatieTransactieLijn(r, transactieLijnType, bedrag));
+    private void addLijn(Reservatie r, OntleningTransactieLijn.Type transactieLijnType, double bedrag) {
+        this.addLijn(new OntleningTransactieLijn(r, transactieLijnType, bedrag));
     }
 
 

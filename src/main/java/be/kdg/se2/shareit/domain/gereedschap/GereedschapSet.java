@@ -18,7 +18,12 @@ public class GereedschapSet extends Gereedschap {
 
     @Override
     public int getDagPrijs() {
-        return 0; // TODO
+        int totaalGereedschappPris = 0;
+        for (Gereedschap gereedschap : gereedschappen) {
+            int gereedschapPrijs = gereedschap.getDagPrijs();
+                    totaalGereedschappPris += gereedschapPrijs;
+        }
+        return totaalGereedschappPris;
     }
 
     public void add(Gereedschap g){

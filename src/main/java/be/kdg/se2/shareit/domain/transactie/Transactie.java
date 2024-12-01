@@ -7,6 +7,8 @@ import be.kdg.se2.shareit.domain.reservatie.ReservatieStatus;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 
 /**
@@ -16,6 +18,7 @@ public class Transactie {
     private Gebruiker from, to;
     private LocalDateTime tijdstip = LocalDateTime.now();
     private ArrayList<TransactieLijn> lijnen = new ArrayList<TransactieLijn>();
+    private Logger logger = Logger.getLogger(this.getClass().getName());
 
     public Transactie(Gebruiker from, Gebruiker to) {
         this();
@@ -72,8 +75,8 @@ public class Transactie {
                 this.addLijn(r, OntleningTransactieLijn.Type.ANNULATIE, r.getAnnulatieVergoeding());
                 break;
             default:
-				//TODO: Log error situation
-                break;
+                logger.log(Level.SEVERE,"Onbekend reservatie status type: {}", type);
+                throw new IllegalArgumentException("Onbekend reservatie status type: \" + type");
         }
     }
 

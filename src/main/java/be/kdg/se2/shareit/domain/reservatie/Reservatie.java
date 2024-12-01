@@ -10,6 +10,7 @@ import be.kdg.se2.shareit.domain.transactie.Transactie;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -102,11 +103,14 @@ public class Reservatie {
 
 
 	public double getPrijs() {
-		return 0.0; //TODO
+		double gereedschapPrijs = gereedschap.getDagPrijs();
+		double aantalDagenVerhuurd = ChronoUnit.DAYS.between(begin, einde);
+        return gereedschapPrijs * aantalDagenVerhuurd;
 	}
 
 	public double getAnnulatieVergoeding() {
-		return 0.0; //TODO ;
+		double prijs = getPrijs();
+		return prijs * 0.10;
 	}
 
 	public void addStatus(ReservatieStatus.Type type){

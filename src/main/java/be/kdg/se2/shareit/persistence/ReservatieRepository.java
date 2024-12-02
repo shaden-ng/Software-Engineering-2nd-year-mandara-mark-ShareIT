@@ -22,7 +22,7 @@ public class ReservatieRepository {
                         && reservatie.isAfhaalbaar(date)).collect(Collectors.toList());
     }
 
-    public Reservatie readReservatie(long reservatieId) {
+    public Reservatie readReservatie(Long reservatieId) {
         return data.get(reservatieId);
     }
 

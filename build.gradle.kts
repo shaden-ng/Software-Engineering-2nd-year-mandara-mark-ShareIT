@@ -1,5 +1,6 @@
 plugins {
     java
+    application
 }
 dependencies {
     testImplementation(platform("org.junit:junit-bom:5.11.3"))

@@ -26,9 +26,9 @@ public class ReservatieService {
     }
 
     public void registreerAfhaling(Reservatie reservatie) {
-        if (!reservatie.isAfhaalbaar(LocalDate.now())) {
-            throw new IllegalStateException("De reservatie is niet afhaalbaar.");
-        }
+//        if (!reservatie.isAfhaalbaar(LocalDate.now())) {
+//            throw new IllegalStateException("De reservatie is niet afhaalbaar.");
+//        }
 
         long waarborg = reservatie.getWaarborg();
         long prijs = reservatie.getPrijs();

@@ -34,7 +34,21 @@ public class ReservatieController {
         transactieService.registreerAfhaling(reservatie);
     }
 
-    public Reservatie getReservatie(long reservatieId) {
+    public void registreerAnnulatie(Long reservatieId, boolean doorAanbieder) {
+        Reservatie reservatie = reservatieService.getReservatie(reservatieId);
+
+        if (doorAanbieder && !reservatie.isAnnuleerbaarDoorAanbieder()) {
+            throw new IllegalStateException("Deze reservatie kan niet door de aanbieder worden geannuleerd.");
+        }
+        if (!doorAanbieder && !reservatie.isAnnuleerbaarDoorOntlener()) {
+            throw new IllegalStateException("Deze reservatie kan niet door de ontlener worden geannuleerd.");
+        }
+
+        reservatieService.registreerAnnulatie(reservatie, doorAanbieder);
+        transactieService.registreerAnnulatie(reservatie, doorAanbieder);
+    }
+
+    public Reservatie getReservatie(Long reservatieId) {
         return reservatieService.getReservatie(reservatieId);
     }
 

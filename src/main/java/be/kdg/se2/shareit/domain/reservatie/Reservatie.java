@@ -21,7 +21,7 @@ import static be.kdg.util.Util.truncateString;
  * Created by jan on 3/12/2016.
  */
 public class Reservatie {
-	public long reservatieId;
+	public Long reservatieId;
 	private Deelnemer ontlener;
 	private Gereedschap gereedschap;
 	private List<ReservatieStatus> history=new ArrayList<ReservatieStatus>();
@@ -114,6 +114,16 @@ public class Reservatie {
 	public long getAnnulatieVergoeding() {
 		long prijs = getPrijs();
 		return Math.round(prijs * 0.10);
+	}
+
+	public boolean isAnnuleerbaarDoorAanbieder() {
+		boolean juisteStatus = getStatusType() == ReservatieStatus.Type.GERESERVEERD;
+		boolean voldoendeTijdVoorStart = LocalDate.now().isBefore(getBegin().minusDays(7));
+		return juisteStatus && voldoendeTijdVoorStart;
+	}
+
+	public boolean isAnnuleerbaarDoorOntlener() {
+		return getStatusType() == ReservatieStatus.Type.GERESERVEERD;
 	}
 
 	public void addStatus(ReservatieStatus.Type type){

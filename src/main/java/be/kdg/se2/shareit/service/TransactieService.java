@@ -9,7 +9,7 @@ import be.kdg.se2.shareit.persistence.TransactieRepository;
 import java.util.List;
 
 public class TransactieService {
-    private TransactieRepository transactieRepository;
+    private final TransactieRepository transactieRepository;
 
     public TransactieService(TransactieRepository transactieRepository) {
         this.transactieRepository = transactieRepository;
@@ -22,11 +22,6 @@ public class TransactieService {
         Transactie transactie = new Transactie(ontlener, aanbieder);
         transactie.addReservatieTransacties(reservatie, ReservatieStatus.Type.AFGEHAALD);
 
-        // ontlener betaalt waarborg
-        // aanbieder ontvangt waarborg
-
-        // ontlener betaalt prijs
-        // aanbieder ontvangt prijs
 
         transactieRepository.insert(transactie.getId(), transactie);
     }

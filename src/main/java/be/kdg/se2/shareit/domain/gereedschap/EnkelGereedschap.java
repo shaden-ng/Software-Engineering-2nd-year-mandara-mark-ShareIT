@@ -1,5 +1,6 @@
 package be.kdg.se2.shareit.domain.gereedschap;
 
+import be.kdg.se2.shareit.domain.gebruiker.Deelnemer;
 import be.kdg.se2.shareit.domain.gebruiker.Gebruiker;
 
 /**
@@ -11,7 +12,7 @@ public class EnkelGereedschap extends Gereedschap {
     private int waarde;
     private int aankoopprijs;
 
-    public EnkelGereedschap(long id,Gebruiker aanbieder, GereedschapType type, int dagPrijs, String beschrijving, int waarde, int aankoopprijs) {
+    public EnkelGereedschap(long id, Deelnemer aanbieder, GereedschapType type, int dagPrijs, String beschrijving, int waarde, int aankoopprijs) {
         super(id, aanbieder, type, beschrijving);
         this.waarde = waarde;
         this.setAankoopprijs(aankoopprijs);
@@ -19,18 +20,18 @@ public class EnkelGereedschap extends Gereedschap {
         this.setDagPrijs(dagPrijs);
     }
 
-        public EnkelGereedschap(long id,Gebruiker aanbieder, GereedschapType type, String beschrijving,  int dagPrijs) {
-        super(id,aanbieder, type, beschrijving);
+    public EnkelGereedschap(long id, Deelnemer aanbieder, GereedschapType type, String beschrijving, int dagPrijs) {
+        super(id, aanbieder, type, beschrijving);
         this.setDagPrijs(dagPrijs);
     }
 
-    public EnkelGereedschap(Gebruiker aanbieder, GereedschapType type, String beschrijving,  int dagPrijs) {
+    public EnkelGereedschap(Deelnemer aanbieder, GereedschapType type, String beschrijving, int dagPrijs) {
         super(aanbieder, type, beschrijving);
         this.setDagPrijs(dagPrijs);
     }
 
 
-    public EnkelGereedschap(Gebruiker aanbieder) {
+    public EnkelGereedschap(Deelnemer aanbieder) {
 
         super(aanbieder);
     }

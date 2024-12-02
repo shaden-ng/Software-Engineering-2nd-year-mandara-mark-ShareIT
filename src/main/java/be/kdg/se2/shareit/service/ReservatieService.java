@@ -1,40 +1,62 @@
 package be.kdg.se2.shareit.service;
 
 
+import be.kdg.se2.shareit.domain.gebruiker.Deelnemer;
 import be.kdg.se2.shareit.domain.reservatie.Reservatie;
 import be.kdg.se2.shareit.domain.reservatie.ReservatieStatus;
 import be.kdg.se2.shareit.persistence.ReservatieRepository;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.stream.Stream;
 
 /**
  * Created by jan on 3/12/2016.
  */
 
 public class ReservatieService {
-	private ReservatieRepository reservatieRepository;
+    private final ReservatieRepository reservatieRepository;
 
-	public ReservatieService(ReservatieRepository reservatieRepository) {
-		this.reservatieRepository = reservatieRepository;;
-	}
+    public ReservatieService(ReservatieRepository reservatieRepository) {
+        this.reservatieRepository = reservatieRepository;
+        ;
+    }
 
-	public List<Reservatie> geefAfhaalbareReservaties(String aanbiederId, String ontlenerId, LocalDate date) {
-		return reservatieRepository.geefAfhaalbareReservaties( aanbiederId,  ontlenerId,  date);
-	}
+    public List<Reservatie> geefAfhaalbareReservaties(String aanbiederId, String ontlenerId, LocalDate date) {
+        return reservatieRepository.geefAfhaalbareReservaties(aanbiederId, ontlenerId, date);
+    }
 
-	public void registreerAfhaling(Reservatie reservatie) {
-		reservatie.addStatus(ReservatieStatus.Type.AFGEHAALD);
-		reservatieRepository.updateReservatie(reservatie);
-	}
+    public void registreerAfhaling(Reservatie reservatie) {
+        long waarborg = reservatie.getWaarborg();
+        long prijs = reservatie.getPrijs();
 
-	public void add(Reservatie rsv) {
-		reservatieRepository.insert(rsv.getReservatieId(),rsv);
-	}
+        Deelnemer ontlener = reservatie.getOntlener();
+        Deelnemer aanbieder = reservatie.getAanbieder();
 
-	public Reservatie getReservatie(long reservatieId) {
-		return reservatieRepository.readReservatie(reservatieId);
-	}
+        ontlener.setSharepoints(ontlener.getSharepoints() - waarborg - prijs);
+        aanbieder.setSharepoints(aanbieder.getSharepoints() + waarborg + prijs);
 
+        reservatie.setOntlener(ontlener);
+        reservatie.setAanbieder(aanbieder);
+
+        reservatie.addStatus(ReservatieStatus.Type.AFGEHAALD);
+
+        reservatieRepository.updateReservatie(reservatie);
+    }
+
+    public void add(Reservatie rsv) {
+        reservatieRepository.insert(rsv.getReservatieId(), rsv);
+    }
+
+    public Reservatie getReservatie(long reservatieId) {
+        return reservatieRepository.readReservatie(reservatieId);
+    }
+
+    public List<Deelnemer> getDeelnemersOfReservatie(long reservatieId) {
+        return Stream.of(
+                reservatieRepository.readReservatie(reservatieId).getOntlener(),
+                reservatieRepository.readReservatie(reservatieId).getAanbieder()
+		).toList();
+    }
 }
 

@@ -1,11 +1,11 @@
 package be.kdg.se2.shareit.domain.gereedschap;
 
-import be.kdg.se2.shareit.domain.gebruiker.Gebruiker;
+import be.kdg.se2.shareit.domain.gebruiker.Deelnemer;
 
 public abstract class Gereedschap {
     protected GereedschapType type;
     protected long id;
-    protected Gebruiker aanbieder;
+    protected Deelnemer aanbieder;
     protected String beschrijving;
     private GereedschapStatus status;
 
@@ -14,7 +14,7 @@ public abstract class Gereedschap {
         return id;
     }
 
-    public Gereedschap(long id, Gebruiker aanbieder, GereedschapType type, String beschrijving) {
+    public Gereedschap(long id, Deelnemer aanbieder, GereedschapType type, String beschrijving) {
         this.id = id;
         this.aanbieder = aanbieder;
         this.type = type;
@@ -22,19 +22,19 @@ public abstract class Gereedschap {
         this.status = new Actief();
     }
 
-    public Gebruiker getAanbieder() {
+    public Deelnemer getAanbieder() {
         return aanbieder;
     }
 
-    public void setAanbieder(Gebruiker aanbieder) {
+    public void setAanbieder(Deelnemer aanbieder) {
         this.aanbieder = aanbieder;
     }
 
-    public Gereedschap(Gebruiker aanbieder) {
+    public Gereedschap(Deelnemer aanbieder) {
         this.aanbieder = aanbieder;
     }
 
-    public Gereedschap(Gebruiker aanbieder, GereedschapType type,String bechrijving) {
+    public Gereedschap(Deelnemer aanbieder, GereedschapType type,String bechrijving) {
         this.aanbieder = aanbieder;
         this.type = type;
         this.beschrijving = bechrijving;

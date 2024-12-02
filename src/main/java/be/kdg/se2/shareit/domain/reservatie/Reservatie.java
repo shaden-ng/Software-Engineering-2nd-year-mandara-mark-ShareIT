@@ -4,6 +4,7 @@ package be.kdg.se2.shareit.domain.reservatie;
 
 
 
+import be.kdg.se2.shareit.domain.gebruiker.Deelnemer;
 import be.kdg.se2.shareit.domain.gebruiker.Gebruiker;
 import be.kdg.se2.shareit.domain.gereedschap.Gereedschap;
 import be.kdg.se2.shareit.domain.transactie.Transactie;
@@ -14,18 +15,20 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 
+import static be.kdg.util.Util.truncateString;
+
 /**
  * Created by jan on 3/12/2016.
  */
 public class Reservatie {
 	public long reservatieId;
-	private Gebruiker ontlener;
+	private Deelnemer ontlener;
 	private Gereedschap gereedschap;
 	private List<ReservatieStatus> history=new ArrayList<ReservatieStatus>();
 	private LocalDate begin, einde;
 
 
-	public Reservatie(long reservatieId, Gebruiker ontlener, Gereedschap gereedschap, LocalDate from, LocalDate to) {
+	public Reservatie(long reservatieId, Deelnemer ontlener, Gereedschap gereedschap, LocalDate from, LocalDate to) {
 		this.reservatieId=reservatieId;
 		this.ontlener = ontlener;
 		this.gereedschap = gereedschap;
@@ -60,11 +63,11 @@ public class Reservatie {
 		this.einde = einde;
 	}
 
-	public Gebruiker getOntlener() {
+	public Deelnemer getOntlener() {
 		return ontlener;
 	}
 
-	public void setOntlener(Gebruiker ontlener) {
+	public void setOntlener(Deelnemer ontlener) {
 		this.ontlener = ontlener;
 	}
 
@@ -88,11 +91,11 @@ public class Reservatie {
 		return dat.isAfter(getBegin().minusDays(1)) && dat.isBefore(getEinde().plusDays(1));
 	}
 
-	public Gebruiker getAanbieder(){
+	public Deelnemer getAanbieder(){
 		return gereedschap.getAanbieder();
 	}
 
-	public void setAanbieder( Gebruiker aanbieder){
+	public void setAanbieder( Deelnemer aanbieder){
 		 gereedschap.setAanbieder(aanbieder);
 	}
 
@@ -125,6 +128,6 @@ public class Reservatie {
 	@Override
 	public String toString() {
 		return String.format("%-20s | %-20s | %-20s | %-20s | %-20s | %-20s",
-				reservatieId, ontlener.getLogin(), gereedschap.getType().getNaam(), begin.format(DateTimeFormatter.ISO_LOCAL_DATE), einde.format(DateTimeFormatter.ISO_LOCAL_DATE), getStatusType());
+				reservatieId, ontlener.getLogin(), truncateString(gereedschap.getType().getNaam()), begin.format(DateTimeFormatter.ISO_LOCAL_DATE), einde.format(DateTimeFormatter.ISO_LOCAL_DATE), getStatusType());
 	}
 }

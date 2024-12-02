@@ -1,5 +1,6 @@
 package be.kdg.se2.shareit.controller;
 
+import be.kdg.se2.shareit.domain.gebruiker.Deelnemer;
 import be.kdg.se2.shareit.domain.reservatie.Reservatie;
 import be.kdg.se2.shareit.service.ReservatieService;
 import be.kdg.se2.shareit.service.TransactieService;
@@ -35,5 +36,9 @@ public class ReservatieController {
 
     public Reservatie getReservatie(long reservatieId) {
         return reservatieService.getReservatie(reservatieId);
+    }
+
+    public List<Deelnemer> getDeelnemersOfReservatie(long reservatieId) {
+        return reservatieService.getDeelnemersOfReservatie(reservatieId);
     }
 }

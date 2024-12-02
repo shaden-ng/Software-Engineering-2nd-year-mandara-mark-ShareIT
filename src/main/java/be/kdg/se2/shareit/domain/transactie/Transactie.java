@@ -12,6 +12,8 @@ import java.util.UUID;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import static be.kdg.util.Util.truncateString;
+
 
 /**
  * Created by jan on 3/12/2016.
@@ -106,12 +108,5 @@ public class Transactie {
         }
 
         return sb.toString();
-    }
-
-    private String truncateString(String str) {
-        if (str.length() <= 20) {
-            return str;
-        }
-        return str.substring(0, 20 - 3) + "...";
     }
 }

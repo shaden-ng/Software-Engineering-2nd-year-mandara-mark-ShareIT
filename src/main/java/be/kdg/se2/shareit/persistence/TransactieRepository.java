@@ -8,7 +8,7 @@ import java.util.Map;
 import java.util.UUID;
 
 public class TransactieRepository {
-    private Map<UUID, Transactie> data = new HashMap<>();
+    private final Map<UUID, Transactie> data = new HashMap<>();
 
     public List<Transactie> readAllTransacties() {
         return data.values().stream().toList();

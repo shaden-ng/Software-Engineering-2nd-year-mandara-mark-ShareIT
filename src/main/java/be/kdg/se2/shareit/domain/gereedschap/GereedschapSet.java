@@ -1,5 +1,6 @@
 package be.kdg.se2.shareit.domain.gereedschap;
 
+import be.kdg.se2.shareit.domain.gebruiker.Deelnemer;
 import be.kdg.se2.shareit.domain.gebruiker.Gebruiker;
 
 import java.util.ArrayList;
@@ -8,11 +9,11 @@ import java.util.List;
 public class GereedschapSet extends Gereedschap {
     private List<Gereedschap> gereedschappen = new ArrayList<>();
 
-    public GereedschapSet(int id,Gebruiker aanbieder, GereedschapType type, String beschrijving) {
+    public GereedschapSet(int id, Deelnemer aanbieder, GereedschapType type, String beschrijving) {
         super(id, aanbieder, type, beschrijving);
     }
 
-    public GereedschapSet(Gebruiker aanbieder) {
+    public GereedschapSet(Deelnemer aanbieder) {
         super(aanbieder);
     }
 

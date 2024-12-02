@@ -2,6 +2,7 @@ package be.kdg.se2;
 
 import be.kdg.se2.shareit.configuration.DataLoader;
 import be.kdg.se2.shareit.configuration.ShareItFactory;
+import be.kdg.se2.shareit.domain.gebruiker.Deelnemer;
 import be.kdg.se2.shareit.domain.gereedschap.GereedschapSet;
 import be.kdg.se2.shareit.domain.reservatie.Reservatie;
 import be.kdg.se2.shareit.domain.reservatie.ReservatieStatus;
@@ -15,22 +16,42 @@ public class Main {
         ShareItFactory shareIt = new ShareItFactory();
         DataLoader.loadReservations(shareIt.getReservatieService());
 
-        System.out.println("Afhaalbare reservaties:");
+        // Reservaties VOOR afhaling
+        System.out.println("Afhaalbare reservaties VOOR afhaling:");
+        System.out.printf("%-20s | %-20s | %-20s | %-20s | %-20s | %-20s%n", "id", "ontlener", "gereedschap", "begin", "einde", "status");
         for (Reservatie reservatie : shareIt.getReservatieController().geefAfhaalbareReservaties("Eveline", "Diederik",
                 LocalDate.of(2024, 12, 15))) {
             System.out.println(reservatie);
         }
 
-        System.out.println("\nReservatie 1 geregistreerd als afgehaald...\n");
+        // Sharepoints VOOR afhaling
+        System.out.println("\nDeelnemers en hun sharepoints VOOR afhaling:");
+        System.out.printf("%-20s | %-20s | %-20s%n", "id", "login", "sharepoints");
+        for (Deelnemer deelnemer : shareIt.getReservatieController().getDeelnemersOfReservatie(1)) {
+            System.out.println(deelnemer);
+        }
+
+        // Afhaling
         shareIt.getReservatieController().registreerAfhaling(1);
+        System.out.println("\nReservatie 1 geregistreerd als afgehaald...\n");
 
-        System.out.println("Afhaalbare reservaties:");
+        // Reservaties NA afhaling
+        System.out.println("Afhaalbare reservaties NA afhaling:");
+        System.out.printf("%-20s | %-20s | %-20s | %-20s | %-20s | %-20s%n", "id", "ontlener", "gereedschap", "begin", "einde", "status");
         for (Reservatie reservatie : shareIt.getReservatieController().geefAfhaalbareReservaties("Eveline", "Diederik",
                 LocalDate.of(2024, 12, 15))) {
             System.out.println(reservatie);
         }
 
-        System.out.println("\nAlle Transacties:");
+        // Sharepoints NA afhaling
+        System.out.println("\nDeelnemers en hun sharepoints NA afhaling:");
+        System.out.printf("%-20s | %-20s | %-20s%n", "id", "login", "sharepoints");
+        for (Deelnemer deelnemer : shareIt.getReservatieController().getDeelnemersOfReservatie(1)) {
+            System.out.println(deelnemer);
+        }
+
+        // Transacties
+        System.out.println("\nAlle transacties die zijn gebeurd:");
         for (Transactie transactie : shareIt.getTransactieController().getAllTransacties()) {
             System.out.println(transactie);
         }

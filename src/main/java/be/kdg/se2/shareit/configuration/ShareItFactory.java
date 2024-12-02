@@ -8,8 +8,6 @@ import be.kdg.se2.shareit.service.ReservatieService;
 import be.kdg.se2.shareit.service.TransactieService;
 
 public class ShareItFactory {
-	private final ReservatieRepository reservatieRepository= new ReservatieRepository();
-
 	private final ReservatieService reservatieService  = new ReservatieService(new ReservatieRepository());
 	private final TransactieService transactieService = new TransactieService(new TransactieRepository());
 

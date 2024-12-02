@@ -2,6 +2,7 @@ package be.kdg.se2.shareit.controller;
 
 import be.kdg.se2.shareit.domain.reservatie.Reservatie;
 import be.kdg.se2.shareit.service.ReservatieService;
+import be.kdg.se2.shareit.service.TransactieService;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -13,10 +14,12 @@ import java.util.List;
 public class ReservatieController {
 
     private final ReservatieService reservatieService;
+    private final TransactieService transactieService;
 
 
-    public ReservatieController(ReservatieService reservatieService) {
+    public ReservatieController(ReservatieService reservatieService, TransactieService transactieService) {
         this.reservatieService = reservatieService;
+        this.transactieService = transactieService;
     }
 
     public List<Reservatie> geefAfhaalbareReservaties(String aanbieder, String ontlener, LocalDate datum) {
@@ -24,7 +27,10 @@ public class ReservatieController {
     }
 
     public void registreerAfhaling(long reservatieId) {
-        reservatieService.registreerAfhaling(reservatieId);
+        Reservatie reservatie = reservatieService.getReservatie(reservatieId);
+
+        reservatieService.registreerAfhaling(reservatie);
+        transactieService.registreerAfhaling(reservatie);
     }
 
     public Reservatie getReservatie(long reservatieId) {

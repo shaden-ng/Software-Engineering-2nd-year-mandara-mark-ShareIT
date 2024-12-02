@@ -11,26 +11,28 @@ import javax.xml.crypto.dsig.TransformService;
 import java.time.LocalDate;
 
 public class Main {
-	public static void main(String[] args) {
-		ShareItFactory shareIt = new ShareItFactory();
-		DataLoader.loadReservations(shareIt.getReservatieService());
+    public static void main(String[] args) {
+        ShareItFactory shareIt = new ShareItFactory();
+        DataLoader.loadReservations(shareIt.getReservatieService());
 
-		System.out.println("Afhaalbare reservaties: " + shareIt.getReservatieController().geefAfhaalbareReservaties("Eveline",
-			"Diederik",
-			LocalDate.of(2024, 12, 15)));
+        System.out.println("Afhaalbare reservaties:");
+        for (Reservatie reservatie : shareIt.getReservatieController().geefAfhaalbareReservaties("Eveline", "Diederik",
+                LocalDate.of(2024, 12, 15))) {
+            System.out.println(reservatie);
+        }
 
+        System.out.println("\nReservatie 1 geregistreerd als afgehaald...\n");
+        shareIt.getReservatieController().registreerAfhaling(1);
 
-		System.out.println(shareIt.getReservatieController().getReservatie(1));
+        System.out.println("Afhaalbare reservaties:");
+        for (Reservatie reservatie : shareIt.getReservatieController().geefAfhaalbareReservaties("Eveline", "Diederik",
+                LocalDate.of(2024, 12, 15))) {
+            System.out.println(reservatie);
+        }
 
-		shareIt.getReservatieController().registreerAfhaling(1);
-		System.out.println("Afhaling Geregistreerd");
-
-		System.out.println(shareIt.getReservatieController().getReservatie(1));
-
-		Reservatie reservatie = shareIt.getReservatieController().getReservatie(1);
-//		GereedschapSet gereedschapSet = shareIt.getReservatieController().
-		System.out.println(reservatie.getPrijs());
-		System.out.println(reservatie.getAnnulatieVergoeding());
-		System.out.println();
-	}
+        System.out.println("\nAlle Transacties:");
+        for (Transactie transactie : shareIt.getTransactieController().getAllTransacties()) {
+            System.out.println(transactie);
+        }
+    }
 }

@@ -20,13 +20,11 @@ public class OntleningTransactieLijn extends TransactieLijn {
         this.r = r;
     }
 
-
-
-    public OntleningTransactieLijn(Reservatie r, Type type, double sharepoints) {
-        super(sharepoints);
-        this.transactieLijnType =type;
+    public OntleningTransactieLijn(TransactieLijnId id, Reservatie r, Type type, long sharepoints) {
+        super(id, sharepoints);
+        this.transactieLijnType = type;
         this.r = r;
-        this.reservatiestatusType= r.getStatusType();
+        this.reservatiestatusType = r.getStatusType();
     }
 
     public Type getTransactieLijnType() {
@@ -36,7 +34,14 @@ public class OntleningTransactieLijn extends TransactieLijn {
     public enum Type {
         WAARBORG,
         HUUR,
-        ANNULATIE}
+        ANNULATIE
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%-20s | %-20s | %-20s | %-20s | %-20s\n",
+                getId().lijn(), getSharepoints(), transactieLijnType, reservatiestatusType, r.reservatieId);
+    }
 }
 
 

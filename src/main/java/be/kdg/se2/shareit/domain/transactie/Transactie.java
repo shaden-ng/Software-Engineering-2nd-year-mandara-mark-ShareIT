@@ -6,7 +6,9 @@ import be.kdg.se2.shareit.domain.reservatie.Reservatie;
 import be.kdg.se2.shareit.domain.reservatie.ReservatieStatus;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.UUID;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -15,6 +17,7 @@ import java.util.logging.Logger;
  * Created by jan on 3/12/2016.
  */
 public class Transactie {
+    private final UUID id = UUID.randomUUID();
     private Gebruiker from, to;
     private LocalDateTime tijdstip = LocalDateTime.now();
     private ArrayList<TransactieLijn> lijnen = new ArrayList<TransactieLijn>();
@@ -28,6 +31,10 @@ public class Transactie {
 
     public Transactie() {
         lijnen = new ArrayList<TransactieLijn>();
+    }
+
+    public UUID getId() {
+        return id;
     }
 
     public ArrayList<TransactieLijn> getLijnen() {
@@ -58,7 +65,10 @@ public class Transactie {
         return total;
     }
 
-    private void addLijn(TransactieLijn lijn) {
+    private void addLijn(Reservatie r, OntleningTransactieLijn.Type transactieLijnType, long bedrag) {
+        int lijnNummer = lijnen.size() + 1;
+        TransactieLijnId transactieLijnId = new TransactieLijnId(id, lijnNummer);
+        OntleningTransactieLijn lijn = new OntleningTransactieLijn(transactieLijnId, r, transactieLijnType, bedrag);
         lijnen.add(lijn);
     }
 
@@ -80,9 +90,28 @@ public class Transactie {
         }
     }
 
-    private void addLijn(Reservatie r, OntleningTransactieLijn.Type transactieLijnType, double bedrag) {
-        this.addLijn(new OntleningTransactieLijn(r, transactieLijnType, bedrag));
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy-HH:mm:ss");
+        String formattedDate = tijdstip.format(formatter);
+
+        sb.append(String.format("%-20s | %-20s | %-20s | %-20s\n", "id", "from", "to", "tijdstip"));
+        sb.append(String.format("%-20s | %-20s | %-20s | %-20s\n\n", truncateString(id.toString()), from.getLogin(), to.getLogin(), formattedDate));
+
+        sb.append(String.format("%-20s | %-20s | %-20s | %-20s | %-20s\n", "lijnNummer", "sharepoints", "transactieLijnType", "reservatiestatusType", "reservatieId"));
+
+        for (TransactieLijn lijn : lijnen) {
+            sb.append(lijn.toString());
+        }
+
+        return sb.toString();
     }
 
-
+    private String truncateString(String str) {
+        if (str.length() <= 20) {
+            return str;
+        }
+        return str.substring(0, 20 - 3) + "...";
+    }
 }

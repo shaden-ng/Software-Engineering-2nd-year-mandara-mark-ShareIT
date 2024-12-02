@@ -23,11 +23,8 @@ public class ReservatieService {
 		return reservatieRepository.geefAfhaalbareReservaties( aanbiederId,  ontlenerId,  date);
 	}
 
-	public void registreerAfhaling(long reservatieId) {
-		Reservatie reservatie = reservatieRepository.readReservatie(reservatieId);
-
+	public void registreerAfhaling(Reservatie reservatie) {
 		reservatie.addStatus(ReservatieStatus.Type.AFGEHAALD);
-
 		reservatieRepository.updateReservatie(reservatie);
 	}
 

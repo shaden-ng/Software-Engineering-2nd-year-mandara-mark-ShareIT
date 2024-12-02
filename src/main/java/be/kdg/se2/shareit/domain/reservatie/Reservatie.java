@@ -102,15 +102,15 @@ public class Reservatie {
 	}
 
 
-	public double getPrijs() {
-		double gereedschapPrijs = gereedschap.getDagPrijs();
-		double aantalDagenVerhuurd = ChronoUnit.DAYS.between(begin, einde);
+	public long getPrijs() {
+		long gereedschapPrijs = gereedschap.getDagPrijs();
+		long aantalDagenVerhuurd = ChronoUnit.DAYS.between(begin, einde);
         return gereedschapPrijs * aantalDagenVerhuurd;
 	}
 
-	public double getAnnulatieVergoeding() {
-		double prijs = getPrijs();
-		return prijs * 0.10;
+	public long getAnnulatieVergoeding() {
+		long prijs = getPrijs();
+		return Math.round(prijs * 0.10);
 	}
 
 	public void addStatus(ReservatieStatus.Type type){
@@ -124,13 +124,7 @@ public class Reservatie {
 
 	@Override
 	public String toString() {
-		return "Reservatie{" +
-			"reservatieId=" + reservatieId +
-			", ontlener=" + ontlener +
-			", gereedschap=" + gereedschap +
-			", status=" + history.getLast() +
-			", begin=" + begin.format(DateTimeFormatter.ISO_LOCAL_DATE) +
-			", einde=" + einde.format(DateTimeFormatter.ISO_LOCAL_DATE)  +
-			"}\n";
+		return String.format("%-20s | %-20s | %-20s | %-20s | %-20s | %-20s",
+				reservatieId, ontlener.getLogin(), gereedschap.getType().getNaam(), begin.format(DateTimeFormatter.ISO_LOCAL_DATE), einde.format(DateTimeFormatter.ISO_LOCAL_DATE), getStatusType());
 	}
 }

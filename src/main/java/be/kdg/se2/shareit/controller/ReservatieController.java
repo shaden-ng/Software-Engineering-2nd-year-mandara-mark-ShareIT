@@ -4,6 +4,8 @@ import be.kdg.se2.shareit.domain.gebruiker.Deelnemer;
 import be.kdg.se2.shareit.domain.reservatie.Reservatie;
 import be.kdg.se2.shareit.service.ReservatieService;
 import be.kdg.se2.shareit.service.TransactieService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -12,12 +14,13 @@ import java.util.List;
  * Created by jan on 3/12/2016.
  */
 
+@Controller
 public class ReservatieController {
 
     private final ReservatieService reservatieService;
     private final TransactieService transactieService;
 
-
+    @Autowired
     public ReservatieController(ReservatieService reservatieService, TransactieService transactieService) {
         this.reservatieService = reservatieService;
         this.transactieService = transactieService;
@@ -27,18 +30,18 @@ public class ReservatieController {
         return reservatieService.geefAfhaalbareReservaties(aanbieder, ontlener, datum);
     }
 
-    public void registreerAfhaling(long reservatieId) {
+    public void registreerAfhaling(int reservatieId) {
         Reservatie reservatie = reservatieService.getReservatie(reservatieId);
 
         reservatieService.registreerAfhaling(reservatie);
         transactieService.registreerAfhaling(reservatie);
     }
 
-    public Reservatie getReservatie(long reservatieId) {
+    public Reservatie getReservatie(int reservatieId) {
         return reservatieService.getReservatie(reservatieId);
     }
 
-    public List<Deelnemer> getDeelnemersOfReservatie(long reservatieId) {
+    public List<Deelnemer> getDeelnemersOfReservatie(int reservatieId) {
         return reservatieService.getDeelnemersOfReservatie(reservatieId);
     }
 }

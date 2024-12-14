@@ -29,6 +29,7 @@ Feature: gereedschap ontlenen
      |6 | Klopboormachine    | Bouwgereedschap        |       15 |     480 |    200 | Eveline   |
      |7 | PA Seismic         | Geluidsinstallatie     |      200 |    1000 |     90 | Diederik  |
      |8 | Black strobo magic | Lichtinstallatie       |      200 |    1000 |     90 | Diederik  |
+     |9 | boormachine        | Bouwgereedschap        |       15 |     480 |    200 | Eveline   |
     
     Given gereedschapSets
      |id| beschrijving       | type                   | eigenaar  |
@@ -55,3 +56,15 @@ Feature: gereedschap ontlenen
     Then wordt een lijst met 2 reservaties getoond
     And bevat de lijst reservatie 1
     And bevat de lijst reservatie 2
+
+  Scenario: Ontlening met annulatie door aanbieder
+    Given today is "15-12-2024"
+    When "Eveline" aangeeft dat "Diederik" "Res1" wil ophalen
+    And "Eveline" aangeeft dat "Eveline" "Res2" wil annuleren
+    And "Eveline" bevestigt de afhaling
+    Then Er wordt een afhalingtransactie aangemaakt
+    And Er wordt een transactielijn gemaakt voor de ontlening van "Res1" met een prijs van 39 SP
+    And Er wordt een transactielijn gemaakt voor de waarborg van "Res1" met een prijs van 50 SP
+    And Er wordt een transactielijn gemaakt voor annulatie van "Res2" met een prijs van -4 SP
+    And heeft "Diederik" 915 SP
+    And heeft "Eveline" 1085 SP

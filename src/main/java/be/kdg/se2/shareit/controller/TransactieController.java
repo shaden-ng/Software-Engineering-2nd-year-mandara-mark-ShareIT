@@ -2,9 +2,12 @@ package be.kdg.se2.shareit.controller;
 
 import be.kdg.se2.shareit.domain.transactie.Transactie;
 import be.kdg.se2.shareit.service.TransactieService;
+import org.springframework.stereotype.Controller;
 
 import java.util.List;
 
+
+@Controller
 public class TransactieController {
     private final TransactieService transactieService;
 

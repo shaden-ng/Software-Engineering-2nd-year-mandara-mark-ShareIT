@@ -5,9 +5,7 @@ package be.kdg.se2.shareit.domain.reservatie;
 
 
 import be.kdg.se2.shareit.domain.gebruiker.Deelnemer;
-import be.kdg.se2.shareit.domain.gebruiker.Gebruiker;
 import be.kdg.se2.shareit.domain.gereedschap.Gereedschap;
-import be.kdg.se2.shareit.domain.transactie.Transactie;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -21,14 +19,14 @@ import static be.kdg.util.Util.truncateString;
  * Created by jan on 3/12/2016.
  */
 public class Reservatie {
-	public long reservatieId;
+	public int reservatieId;
 	private Deelnemer ontlener;
 	private Gereedschap gereedschap;
 	private List<ReservatieStatus> history=new ArrayList<ReservatieStatus>();
 	private LocalDate begin, einde;
 
 
-	public Reservatie(long reservatieId, Deelnemer ontlener, Gereedschap gereedschap, LocalDate from, LocalDate to) {
+	public Reservatie(int reservatieId, Deelnemer ontlener, Gereedschap gereedschap, LocalDate from, LocalDate to) {
 		this.reservatieId=reservatieId;
 		this.ontlener = ontlener;
 		this.gereedschap = gereedschap;
@@ -39,11 +37,11 @@ public class Reservatie {
 
 
 
-	public long getReservatieId() {
+	public int getReservatieId() {
 		return reservatieId;
 	}
 
-	public void setReservatieId(long reservatieId) {
+	public void setReservatieId(int reservatieId) {
 		this.reservatieId = reservatieId;
 	}
 

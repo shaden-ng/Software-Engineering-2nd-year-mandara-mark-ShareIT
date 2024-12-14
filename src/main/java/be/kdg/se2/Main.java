@@ -7,15 +7,20 @@ import be.kdg.se2.shareit.domain.gereedschap.GereedschapSet;
 import be.kdg.se2.shareit.domain.reservatie.Reservatie;
 import be.kdg.se2.shareit.domain.reservatie.ReservatieStatus;
 import be.kdg.se2.shareit.domain.transactie.Transactie;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
 
 import javax.xml.crypto.dsig.TransformService;
 import java.time.LocalDate;
 
+@SpringBootApplication
 public class Main {
     public static void main(String[] args) {
         ShareItFactory shareIt = new ShareItFactory();
-        DataLoader.loadReservations(shareIt.getReservatieService());
+        DataLoader dataLoader = new DataLoader();
 
+        dataLoader.loadData(shareIt.getDeelnemerService(), shareIt.getGereedschapService(), shareIt.getReservatieService());
         // Reservaties VOOR afhaling
         System.out.println("Afhaalbare reservaties VOOR afhaling:");
         System.out.printf("%-20s | %-20s | %-20s | %-20s | %-20s | %-20s%n", "id", "ontlener", "gereedschap", "begin", "einde", "status");

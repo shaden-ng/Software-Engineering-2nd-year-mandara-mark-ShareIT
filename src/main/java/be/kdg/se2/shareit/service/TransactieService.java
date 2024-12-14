@@ -5,9 +5,11 @@ import be.kdg.se2.shareit.domain.reservatie.Reservatie;
 import be.kdg.se2.shareit.domain.reservatie.ReservatieStatus;
 import be.kdg.se2.shareit.domain.transactie.Transactie;
 import be.kdg.se2.shareit.persistence.TransactieRepository;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Service
 public class TransactieService {
     private final TransactieRepository transactieRepository;
 

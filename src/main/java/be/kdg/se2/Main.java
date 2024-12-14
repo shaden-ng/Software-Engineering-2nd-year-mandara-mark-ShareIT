@@ -3,15 +3,11 @@ package be.kdg.se2;
 import be.kdg.se2.shareit.configuration.DataLoader;
 import be.kdg.se2.shareit.configuration.ShareItFactory;
 import be.kdg.se2.shareit.domain.gebruiker.Deelnemer;
-import be.kdg.se2.shareit.domain.gereedschap.GereedschapSet;
 import be.kdg.se2.shareit.domain.reservatie.Reservatie;
-import be.kdg.se2.shareit.domain.reservatie.ReservatieStatus;
 import be.kdg.se2.shareit.domain.transactie.Transactie;
-import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 
-import javax.xml.crypto.dsig.TransformService;
 import java.time.LocalDate;
 
 @SpringBootApplication

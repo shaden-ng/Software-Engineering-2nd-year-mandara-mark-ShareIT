@@ -42,5 +42,9 @@ public class ReservatieRepository {
     public Map<Integer, Reservatie> readAllReservaties() {
         return new HashMap<>(data);
     }
+
+    public List<Reservatie> geefAlleAfhaalbareReservaties(LocalDate datum) {
+        return findAll().stream().filter(reservatie -> reservatie.isAfhaalbaar(datum)).collect(Collectors.toList());
+    }
 }
 

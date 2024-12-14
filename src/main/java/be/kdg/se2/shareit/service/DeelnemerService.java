@@ -39,4 +39,8 @@ public class DeelnemerService {
     public long getAantalDeelnemers() {
         return deelnemerRepository.readAllDeelnemers().size();
     }
+
+    public Deelnemer getDeelnemer(String arg0) {
+        return deelnemerRepository.readDeelnemer(arg0);
+    }
 }

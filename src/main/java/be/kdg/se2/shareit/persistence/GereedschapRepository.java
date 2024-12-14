@@ -1,5 +1,6 @@
 package be.kdg.se2.shareit.persistence;
 
+import be.kdg.se2.shareit.domain.CustomExceptions.ItemNotFoundException;
 import be.kdg.se2.shareit.domain.gereedschap.Gereedschap;
 import be.kdg.se2.shareit.domain.gereedschap.GereedschapSet;
 import be.kdg.se2.shareit.domain.gereedschap.GereedschapType;
@@ -18,7 +19,6 @@ import java.util.stream.Collectors;
 public class GereedschapRepository {
     private final Map<Integer, Gereedschap> gereedschapsMap = new HashMap<>();
     private final Map<UUID, GereedschapType> gereedschapTypes = new HashMap<>();
-    private final Map<Integer, GereedschapSet> gereedschapSets = new HashMap<>();
 
 
     public void insertType(GereedschapType gereedschapType) {
@@ -36,17 +36,29 @@ public class GereedschapRepository {
     }
 
     public Gereedschap readGereedschapById(int id) {
-        return gereedschapsMap.values().stream()
+        Gereedschap ger =  gereedschapsMap.values().stream()
                 .filter(gereedschap -> gereedschap.getId() == id)
                 .findFirst().orElse(null);
+        if (ger == null) {
+            throw new ItemNotFoundException("Gereedschap met ID " + id + " bestaat niet.");
+        }
+        return ger;
     }
 
     public void insertGereedschapSet(int id, GereedschapSet zaagkit) {
-        gereedschapSets.put(id, zaagkit);
+        gereedschapsMap.put(id, zaagkit);
     }
 
     public GereedschapSet readGereedschapSetById(int id) {
-        return gereedschapSets.get(id);
+        GereedschapSet set = gereedschapsMap.values().stream()
+                .filter(gereedschap -> gereedschap.getId() == id)
+                .findFirst()
+                .map(gereedschap -> (GereedschapSet) gereedschap)
+                .orElse(null);
+        if (set == null) {
+            throw new ItemNotFoundException("Gereedschapset met ID " + id + " bestaat niet.");
+        }
+        return set;
     }
 
     public Map<UUID, GereedschapType> getGereedschapTypes() {
@@ -58,35 +70,16 @@ public class GereedschapRepository {
     }
 
     public Map<Integer, GereedschapSet> getGereedschapSets() {
-        return new HashMap<>(gereedschapSets);
+        return new HashMap<>(gereedschapsMap.entrySet().stream()
+                .filter(entry -> entry.getValue() instanceof GereedschapSet)
+                .collect(Collectors.toMap(Map.Entry::getKey, entry -> (GereedschapSet) entry.getValue())));
     }
 
-    public String getGereedschapSetsAndGereedschap() {
+    public String getGereedschappenDetails() {
         StringBuilder builder = new StringBuilder();
-
-        // Itereer door alle GereedschapSets in de repository
-        gereedschapSets.values().forEach(gereedschapSet -> {
-            // Voeg details van de GereedschapSet toe
-            builder.append("GereedschapSet ID: ").append(gereedschapSet.getId()).append("\n");
-            builder.append("Gereedschappen in de set:\n");
-
-            if (gereedschapSet == null || gereedschapSet.getGereedschappen().isEmpty()) {
-                builder.append("  - Geen gereedschappen in deze set\n");
-            } else {
-                gereedschapSet.getGereedschappen().forEach(gereedschap -> {
-                    if (gereedschap instanceof Gereedschap) { // Controleer expliciet of gereedschap het juiste type is.
-                        builder.append("  - Gereedschap ID: ").append(((Gereedschap) gereedschap).getId()).append("\n");
-                    } else {
-                        builder.append("  - Ongeldig gereedschap gevonden\n");
-                    }
-                });
-            }
-
-            builder.append("\n"); // Voeg een scheiding toe tussen GereedschapSets
+        gereedschapsMap.values().forEach(gereedschap -> {
+            builder.append(gereedschap.toString()).append("\n");
         });
-
         return builder.toString();
     }
-
-
 }

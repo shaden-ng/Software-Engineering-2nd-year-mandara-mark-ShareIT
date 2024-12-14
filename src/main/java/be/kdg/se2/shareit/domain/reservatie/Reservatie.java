@@ -94,7 +94,7 @@ public class Reservatie {
 	}
 
 	public void setAanbieder( Deelnemer aanbieder){
-		 gereedschap.setAanbieder(aanbieder);
+		gereedschap.setAanbieder(aanbieder);
 	}
 
 
@@ -106,7 +106,7 @@ public class Reservatie {
 	public long getPrijs() {
 		long gereedschapPrijs = gereedschap.getDagPrijs();
 		long aantalDagenVerhuurd = ChronoUnit.DAYS.between(begin, einde);
-        return gereedschapPrijs * aantalDagenVerhuurd;
+		return gereedschapPrijs * aantalDagenVerhuurd;
 	}
 
 	public long getAnnulatieVergoeding() {

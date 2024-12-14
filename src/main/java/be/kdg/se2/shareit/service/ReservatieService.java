@@ -66,5 +66,9 @@ public class ReservatieService {
     public Map<Integer, Reservatie> getAlleReservaties() {
         return reservatieRepository.readAllReservaties();
     }
+
+    public List<Reservatie> geefAlleAfhaalbareReservaties(LocalDate datum) {
+        return reservatieRepository.geefAlleAfhaalbareReservaties(datum);
+    }
 }
 

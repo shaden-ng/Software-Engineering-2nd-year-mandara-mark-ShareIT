@@ -16,10 +16,8 @@ import java.util.List;
 
 @Controller
 public class ReservatieController {
-
     private final ReservatieService reservatieService;
     private final TransactieService transactieService;
-
     @Autowired
     public ReservatieController(ReservatieService reservatieService, TransactieService transactieService) {
         this.reservatieService = reservatieService;
@@ -28,6 +26,10 @@ public class ReservatieController {
 
     public List<Reservatie> geefAfhaalbareReservaties(String aanbieder, String ontlener, LocalDate datum) {
         return reservatieService.geefAfhaalbareReservaties(aanbieder, ontlener, datum);
+    }
+
+    public List<Reservatie> geefAlleAfhaalbareReservaties(LocalDate datum) {
+        return reservatieService.geefAlleAfhaalbareReservaties(datum);
     }
 
     public void registreerAfhaling(int reservatieId) {

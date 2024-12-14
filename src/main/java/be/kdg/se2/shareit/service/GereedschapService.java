@@ -62,6 +62,6 @@ public class GereedschapService {
     }
 
     public String getAlleGereedschapSetsMetInhoud() {
-        return gereedschapRepository.getGereedschapSetsAndGereedschap();
+        return gereedschapRepository.getGereedschappenDetails();
     }
 }

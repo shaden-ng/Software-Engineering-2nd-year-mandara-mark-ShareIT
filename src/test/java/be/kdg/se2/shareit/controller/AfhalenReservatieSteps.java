@@ -23,6 +23,7 @@ public class AfhalenReservatieSteps {
 
 	LocalDate vandaag;
 	List<Reservatie> reservaties;
+	int aangeeftDatWilOphalenReservatieId;
 
 	@Given("gebruikers")
 	public void gebruikers(List<Map<String, String>> dataTable) {
@@ -121,20 +122,39 @@ public class AfhalenReservatieSteps {
 
 	@When("{string} aangeeft dat {string} {string} wil ophalen")
 	public void aangeeftDatWilOphalen(String arg0, String arg1, String arg2) {
-		reservaties = shareIt.getReservatieController().geefAfhaalbareReservaties(arg1, arg0, vandaag);
+		reservaties = shareIt.getReservatieController().geefAfhaalbareReservaties(arg0, arg1, vandaag);
 		System.out.println(arg0 + " geeft aan dat " + arg1 + " " + arg2 + " wil ophalen");
-//		reservaties = shareIt.getReservatieController().geefAfhaalbareReservaties(arg1, arg0, vandaag);
-//		int reservatieId = Integer.parseInt(arg2.replaceAll("[^0-9]", ""));
-//		System.out.println("ReservatieId: " + reservatieId);
-//		reservaties.forEach(r -> System.out.println("Afhaalbare reservatie: " + r.getReservatieId()));
+		int reservatieId = Integer.parseInt(arg2.replaceAll("[^0-9]", ""));
+		System.out.println("ReservatieId: " + reservatieId);
+		for (Reservatie reservatie : reservaties) {
+			if (reservatie.getReservatieId() == reservatieId) {
+				System.out.println("Reservatie gevonden: " + reservatie);
+				aangeeftDatWilOphalenReservatieId = reservatieId;
+			}
+		}
 	}
 
 	@And("{string} aangeeft dat {string} {string} wil annuleren")
 	public void aangeeftDatWilAnnuleren(String arg0, String arg1, String arg2) {
+		reservaties = shareIt.getReservatieController().geefAfhaalbareReservaties(arg0, arg1, vandaag);
+		System.out.println(arg0 + " geeft aan dat " + arg1 + " " + arg2 + " wil annuleren");
+		int reservatieId = Integer.parseInt(arg2.replaceAll("[^0-9]", ""));
+		System.out.println("ReservatieId: " + reservatieId);
+		for (Reservatie reservatie : reservaties) {
+			if (reservatie.getReservatieId() == reservatieId) {
+			}
+		}
 	}
 
 	@And("{string} bevestigt de afhaling")
 	public void bevestigtDeAfhaling(String arg0) {
+		System.out.println("alle afhaalbare reservaties:");
+		System.out.println(shareIt.getReservatieController().geefAlleAfhaalbareReservaties(vandaag));
+		System.out.println(arg0 + " bevestigt afhaling " + aangeeftDatWilOphalenReservatieId);
+		shareIt.getReservatieController().registreerAfhaling(aangeeftDatWilOphalenReservatieId);
+		System.out.println(shareIt.getReservatieService().getReservatie(aangeeftDatWilOphalenReservatieId).getStatus());
+		System.out.println("alle afhaalbare reservaties:");
+		System.out.println(shareIt.getReservatieController().geefAlleAfhaalbareReservaties(vandaag));
 	}
 
 	@Then("Er wordt een afhalingtransactie aangemaakt")
@@ -155,5 +175,12 @@ public class AfhalenReservatieSteps {
 
 	@And("heeft {string} {int} SP")
 	public void heeftSP(String arg0, int arg1) {
+//		shareIt.getDeelnemerService().getDeelnemer(arg0);
+//		assertEquals(arg1, shareIt.getDeelnemerService().getDeelnemer(arg0).getSharepoints());
+	}
+
+	@Then("wordt er geen afhalingtransactie aangemaakt")
+	public void wordtErGeenAfhalingtransactieAangemaakt() {
+
 	}
 }

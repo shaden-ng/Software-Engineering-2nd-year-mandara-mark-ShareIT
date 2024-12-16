@@ -25,6 +25,11 @@ public class Reservatie {
 	private List<ReservatieStatus> history=new ArrayList<ReservatieStatus>();
 	private LocalDate begin, einde;
 
+	public Reservatie() {
+		this.reservatieId=999999;
+		this.ontlener = new Deelnemer("lege reservatie", 0);
+		this.gereedschap = null;
+	}
 
 	public Reservatie(int reservatieId, Deelnemer ontlener, Gereedschap gereedschap, LocalDate from, LocalDate to) {
 		this.reservatieId=reservatieId;

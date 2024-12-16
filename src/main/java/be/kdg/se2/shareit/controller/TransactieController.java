@@ -5,6 +5,7 @@ import be.kdg.se2.shareit.service.TransactieService;
 import org.springframework.stereotype.Controller;
 
 import java.util.List;
+import java.util.Map;
 
 
 @Controller
@@ -17,5 +18,9 @@ public class TransactieController {
 
     public List<Transactie> getAllTransacties() {
         return transactieService.getAllTransacties();
+    }
+
+    public void addTrans(Transactie transactie) {
+        transactieService.addTrans(transactie);
     }
 }

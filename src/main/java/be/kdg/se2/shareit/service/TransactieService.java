@@ -31,4 +31,8 @@ public class TransactieService {
     public List<Transactie> getAllTransacties() {
         return transactieRepository.readAllTransacties();
     }
+
+    public void addTrans(Transactie transactie) {
+        transactieRepository.insert(transactie.getId(), transactie);
+    }
 }

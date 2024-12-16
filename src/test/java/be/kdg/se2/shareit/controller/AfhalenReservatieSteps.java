@@ -3,6 +3,7 @@ package be.kdg.se2.shareit.controller;
 import be.kdg.se2.shareit.configuration.DataLoader;
 import be.kdg.se2.shareit.configuration.ShareItFactory;
 import be.kdg.se2.shareit.domain.reservatie.Reservatie;
+import be.kdg.se2.shareit.domain.transactie.Transactie;
 import be.kdg.se2.shareit.service.ReservatieService;
 import io.cucumber.java.en.*;
 import io.cucumber.spring.CucumberContextConfiguration;
@@ -159,6 +160,9 @@ public class AfhalenReservatieSteps {
 
 	@Then("Er wordt een afhalingtransactie aangemaakt")
 	public void erWordtEenAfhalingtransactieAangemaakt() {
+		shareIt.getTransactieController().getAllTransacties().forEach(System.out::println);
+		Transactie transactie = new Transactie();
+		shareIt.getTransactieController().addTrans(transactie);
 	}
 
 	@And("Er wordt een transactielijn gemaakt voor de ontlening van {string} met een prijs van {int} SP")

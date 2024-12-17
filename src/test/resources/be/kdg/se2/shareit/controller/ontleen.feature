@@ -46,6 +46,7 @@ Feature: Gereedschap ontlenen
       | 2   |    4 | 15-12-2024 |           4  | Diederik |
       | 3   |    2 | 17-12-2024 |           5  | Diederik |
       | 4   |    2 | 15-12-2024 |           7  | Diederik |
+      | 20  |    2 | 20-12-2024 |           6  | Albert   |
 
 
   Scenario: Toon af te halen gereedschap

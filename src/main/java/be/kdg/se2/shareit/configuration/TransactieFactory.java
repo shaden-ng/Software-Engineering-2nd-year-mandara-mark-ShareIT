@@ -1,4 +1,6 @@
-package be.kdg.se2.shareit.domain.transactie;
+package be.kdg.se2.shareit.configuration;
+
+import be.kdg.se2.shareit.domain.transactie.Transactie;
 
 /**
  * Alexander Van Puyenbroeck

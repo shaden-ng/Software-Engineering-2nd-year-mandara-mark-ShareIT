@@ -3,6 +3,7 @@ package be.kdg.se2.shareit.controller;
 import be.kdg.se2.shareit.configuration.DataLoader;
 import be.kdg.se2.shareit.configuration.ShareItFactory;
 import be.kdg.se2.shareit.domain.reservatie.Reservatie;
+import be.kdg.se2.shareit.domain.reservatie.ReservatieStatus;
 import be.kdg.se2.shareit.domain.transactie.Transactie;
 import be.kdg.se2.shareit.service.ReservatieService;
 import io.cucumber.java.en.*;
@@ -143,6 +144,12 @@ public class AfhalenReservatieSteps {
 		System.out.println("ReservatieId: " + reservatieId);
 		for (Reservatie reservatie : reservaties) {
 			if (reservatie.getReservatieId() == reservatieId) {
+				System.out.println("Reservatie gevonden: " + reservatie);
+				aangeeftDatWilOphalenReservatieId = reservatieId;
+				Transactie transactie = new Transactie();
+				transactie.addReservatieTransacties(reservatie, ReservatieStatus.Type.ANNULATIE_ONTLENER);
+				transactie.setTo(shareIt.getDeelnemerService().getDeelnemer(arg1));
+				shareIt.getTransactieController().addTrans(transactie);
 			}
 		}
 	}
@@ -153,20 +160,17 @@ public class AfhalenReservatieSteps {
 		System.out.println(shareIt.getReservatieController().geefAlleAfhaalbareReservaties(vandaag));
 		System.out.println(arg0 + " bevestigt afhaling " + aangeeftDatWilOphalenReservatieId);
 		shareIt.getReservatieController().registreerAfhaling(aangeeftDatWilOphalenReservatieId);
-		System.out.println(shareIt.getReservatieService().getReservatie(aangeeftDatWilOphalenReservatieId).getStatus());
-		System.out.println("alle afhaalbare reservaties:");
-		System.out.println(shareIt.getReservatieController().geefAlleAfhaalbareReservaties(vandaag));
 	}
 
 	@Then("Er wordt een afhalingtransactie aangemaakt")
 	public void erWordtEenAfhalingtransactieAangemaakt() {
+		System.out.println("alle transacties:");
 		shareIt.getTransactieController().getAllTransacties().forEach(System.out::println);
-		Transactie transactie = new Transactie();
-		shareIt.getTransactieController().addTrans(transactie);
 	}
 
 	@And("Er wordt een transactielijn gemaakt voor de ontlening van {string} met een prijs van {int} SP")
 	public void erWordtEenTransactielijnGemaaktVoorDeOntleningVanMetEenPrijsVanSP(String arg0, int arg1) {
+
 	}
 
 	@And("Er wordt een transactielijn gemaakt voor de waarborg van {string} met een prijs van {int} SP")
@@ -179,12 +183,14 @@ public class AfhalenReservatieSteps {
 
 	@And("heeft {string} {int} SP")
 	public void heeftSP(String arg0, int arg1) {
-//		shareIt.getDeelnemerService().getDeelnemer(arg0);
-//		assertEquals(arg1, shareIt.getDeelnemerService().getDeelnemer(arg0).getSharepoints());
 	}
 
 	@Then("wordt er geen afhalingtransactie aangemaakt")
 	public void wordtErGeenAfhalingtransactieAangemaakt() {
 
+	}
+
+	@And("is de status van de ontlening onveranderd")
+	public void isDeStatusVanDeOntleningOnveranderd() {
 	}
 }

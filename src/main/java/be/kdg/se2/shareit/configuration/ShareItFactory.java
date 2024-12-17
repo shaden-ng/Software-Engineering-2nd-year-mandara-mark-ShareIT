@@ -2,9 +2,6 @@ package be.kdg.se2.shareit.configuration;
 
 import be.kdg.se2.shareit.controller.ReservatieController;
 import be.kdg.se2.shareit.controller.TransactieController;
-import be.kdg.se2.shareit.domain.reservatie.Reservatie;
-import be.kdg.se2.shareit.domain.transactie.Transactie;
-import be.kdg.se2.shareit.domain.transactie.TransactieFactory;
 import be.kdg.se2.shareit.persistence.DeelnemerRepository;
 import be.kdg.se2.shareit.persistence.GereedschapRepository;
 import be.kdg.se2.shareit.persistence.ReservatieRepository;
@@ -66,18 +63,5 @@ public class ShareItFactory {
 	@Bean
 	public TransactieFactory getTransactieFactory() {
 		return new TransactieFactory();
-	}
-
-
-	public static class TransactieFactory {
-		public Transactie createTransactie() {
-			return new Transactie();
-		}
-	}
-
-	public static class ReservatieFactory {
-		public Reservatie createReservatie() {
-			return new Reservatie();
-		}
 	}
 }

@@ -33,6 +33,8 @@ public class Transactie {
 
     public Transactie() {
         lijnen = new ArrayList<TransactieLijn>();
+        this.from = new Gebruiker("geen from gegeven");
+        this.to = new Gebruiker("geen to gegeven");
     }
 
     public UUID getId() {

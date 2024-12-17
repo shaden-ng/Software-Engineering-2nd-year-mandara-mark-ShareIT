@@ -90,6 +90,7 @@ public class DataLoader {
 	public static void loadReservaties(ReservatieService reservatieService, DeelnemerService deelnemerService, GereedschapService gereedschapService) {
 		Deelnemer eveline = deelnemerService.getDeelnemerByName("Eveline");
 		Deelnemer diederik = deelnemerService.getDeelnemerByName("Diederik");
+		Deelnemer albert = deelnemerService.getDeelnemerByName("Albert");
 
 		// Adding reservations to the system
 		reservatieService.add(new Reservatie(10, eveline, gereedschapService.getGereedschapById(7), LocalDate.of(2024, 12, 30), LocalDate.of(2025, 1, 1)));
@@ -97,5 +98,6 @@ public class DataLoader {
 		reservatieService.add(new Reservatie(2, diederik, gereedschapService.getGereedschapById(4), LocalDate.of(2024, 12, 15), LocalDate.of(2024, 12, 19)));
 		reservatieService.add(new Reservatie(3, diederik, gereedschapService.getGereedschapById(5), LocalDate.of(2024, 12, 17), LocalDate.of(2024, 12, 19)));
 		reservatieService.add(new Reservatie(4, diederik, gereedschapService.getGereedschapById(7), LocalDate.of(2024, 12, 15), LocalDate.of(2024, 12, 17)));
+		reservatieService.add(new Reservatie(20, albert, gereedschapService.getGereedschapById(6), LocalDate.of(2024, 12, 20), LocalDate.of(2024, 12, 22)));
 	}
 }

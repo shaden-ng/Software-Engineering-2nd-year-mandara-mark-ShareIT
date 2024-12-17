@@ -13,12 +13,12 @@ import org.springframework.context.annotation.Configuration;
 public class Config {
 
     @Bean
-    public ShareItFactory.TransactieFactory transactieFactory() {
-        return new ShareItFactory.TransactieFactory();
+    public TransactieFactory transactieFactory() {
+        return new TransactieFactory();
     }
 
     @Bean
-    public ShareItFactory.ReservatieFactory reservatieFactory() {
-        return new ShareItFactory.ReservatieFactory();
+    public ReservatieFactory reservatieFactory() {
+        return new ReservatieFactory();
     }
 }

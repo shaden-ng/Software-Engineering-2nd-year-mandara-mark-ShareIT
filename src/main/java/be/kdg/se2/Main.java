@@ -38,7 +38,7 @@ public class Main {
 
         // Reservaties NA afhaling
         System.out.println("Afhaalbare reservaties NA afhaling:");
-        System.out.printf("%-20s | %-20s | %-20s | %-20s | %-20s | %-20s%n", "id", "ontlener", "gereedschap", "begin", "einde", "status");
+        System.out.printf("%-20s | %-20s | %-20s | %-20s | %-20s | %-20s | %-20s%n", "id", "ontlener", "gereedschap", "begin", "einde", "status", "type");
         for (Reservatie reservatie : shareIt.getReservatieController().geefAfhaalbareReservaties("Eveline", "Diederik",
                 LocalDate.of(2024, 12, 15))) {
             System.out.println(reservatie);

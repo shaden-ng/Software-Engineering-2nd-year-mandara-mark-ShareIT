@@ -43,11 +43,9 @@ public abstract class Gereedschap {
         this.type = type;
     }
 
-    public abstract int getDagPrijs();
+    public abstract long getDagPrijs();
 
-    public long getWaarborg() {
-        return type.getWaarborg();
-    }
+    public abstract long getWaarborg();
 
     public LocalDate getBeginDatum() {
         return beginDatum;

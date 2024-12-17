@@ -7,7 +7,7 @@ import be.kdg.se2.shareit.domain.gebruiker.Deelnemer;
  */
 public class EnkelGereedschap extends Gereedschap {
 
-    private int dagPrijs;
+    private long dagPrijs;
     private int waarde;
     private int aankoopprijs;
 
@@ -51,10 +51,14 @@ public class EnkelGereedschap extends Gereedschap {
     }
 
     @Override
-    public int getDagPrijs() {
-        return this.dagPrijs;
+    public long getDagPrijs() {
+        return dagPrijs;
     }
 
+    @Override
+    public long getWaarborg() {
+        return type.getWaarborg();
+    }
 
     public void setDagPrijs(int dagPrijs) {
         this.dagPrijs = dagPrijs;

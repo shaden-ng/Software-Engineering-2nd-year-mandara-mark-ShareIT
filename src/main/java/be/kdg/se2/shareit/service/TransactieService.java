@@ -28,16 +28,6 @@ public class TransactieService {
         transactieRepository.insert(transactie.getId(), transactie);
     }
 
-    public void registreerAnnulatie(Reservatie reservatie, boolean doorAanbieder) {
-        Gebruiker aanbieder = reservatie.getAanbieder();
-        Gebruiker ontlener = reservatie.getOntlener();
-
-        Transactie transactie = new Transactie(ontlener, aanbieder);
-        transactie.addReservatieTransacties(reservatie, ReservatieStatus.Type.ANNULATIE_ONTLENER);
-
-        transactieRepository.insert(transactie.getId(), transactie);
-    }
-
     public List<Transactie> getAllTransacties() {
         return transactieRepository.readAllTransacties();
     }

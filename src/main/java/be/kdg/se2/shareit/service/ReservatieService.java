@@ -31,10 +31,6 @@ public class ReservatieService {
     }
 
     public void registreerAfhaling(Reservatie reservatie) {
-//        if (!reservatie.isAfhaalbaar(LocalDate.now())) {
-//            throw new IllegalStateException("De reservatie is niet afhaalbaar.");
-//        }
-
         long waarborg = reservatie.getWaarborg();
         long prijs = reservatie.getPrijs();
 
@@ -44,33 +40,10 @@ public class ReservatieService {
         ontlener.setSharepoints(ontlener.getSharepoints() - waarborg - prijs);
         aanbieder.setSharepoints(aanbieder.getSharepoints() + waarborg + prijs);
 
+        reservatie.setOntlener(ontlener);
+        reservatie.setAanbieder(aanbieder);
+
         reservatie.addStatus(ReservatieStatus.Type.AFGEHAALD);
-
-        reservatieRepository.updateReservatie(reservatie);
-    }
-
-    public void registreerAnnulatie(Reservatie reservatie, boolean doorAanbieder) {
-        if (doorAanbieder && !reservatie.isAnnuleerbaarDoorAanbieder()) {
-            throw new IllegalStateException("De reservatie kan niet door de aanbieder worden geannuleerd.");
-        }
-        if (!doorAanbieder && !reservatie.isAnnuleerbaarDoorOntlener()) {
-            throw new IllegalStateException("De reservatie kan niet door de ontlener worden geannuleerd.");
-        }
-
-        long verbrekingsvergoeding = reservatie.getAnnulatieVergoeding();
-
-        Deelnemer ontlener = reservatie.getOntlener();
-        Deelnemer aanbieder = reservatie.getAanbieder();
-
-        if (doorAanbieder) {
-            aanbieder.setSharepoints(aanbieder.getSharepoints() - verbrekingsvergoeding);
-            ontlener.setSharepoints(ontlener.getSharepoints() + verbrekingsvergoeding);
-            reservatie.addStatus(ReservatieStatus.Type.ANNULATIE_AANBIEDER);
-        } else {
-            ontlener.setSharepoints(ontlener.getSharepoints() - verbrekingsvergoeding);
-            aanbieder.setSharepoints(aanbieder.getSharepoints() + verbrekingsvergoeding);
-            reservatie.addStatus(ReservatieStatus.Type.ANNULATIE_ONTLENER);
-        }
 
         reservatieRepository.updateReservatie(reservatie);
     }

@@ -1,18 +1,17 @@
 package be.kdg.se2.shareit.domain.gereedschap;
 
 import be.kdg.se2.shareit.domain.gebruiker.Deelnemer;
-import be.kdg.se2.shareit.domain.gebruiker.Gebruiker;
 
 /**
  * Created by jan on 3/12/2016.
  */
 public class EnkelGereedschap extends Gereedschap {
 
-    private int dagPrijs;
+    private long dagPrijs;
     private int waarde;
     private int aankoopprijs;
 
-    public EnkelGereedschap(long id, Deelnemer aanbieder, GereedschapType type, int dagPrijs, String beschrijving, int waarde, int aankoopprijs) {
+    public EnkelGereedschap(int id, Deelnemer aanbieder, GereedschapType type, int dagPrijs, String beschrijving, int waarde, int aankoopprijs) {
         super(id, aanbieder, type, beschrijving);
         this.waarde = waarde;
         this.setAankoopprijs(aankoopprijs);
@@ -20,20 +19,19 @@ public class EnkelGereedschap extends Gereedschap {
         this.setDagPrijs(dagPrijs);
     }
 
-    public EnkelGereedschap(long id, Deelnemer aanbieder, GereedschapType type, String beschrijving, int dagPrijs) {
+    public EnkelGereedschap(int id, Deelnemer aanbieder, GereedschapType type, String beschrijving, int dagPrijs) {
         super(id, aanbieder, type, beschrijving);
         this.setDagPrijs(dagPrijs);
     }
 
     public EnkelGereedschap(Deelnemer aanbieder, GereedschapType type, String beschrijving, int dagPrijs) {
-        super(aanbieder, type, beschrijving);
+        super(0, aanbieder, type, beschrijving);  // Stel id in op 0 (of een andere logische standaardwaarde)
         this.setDagPrijs(dagPrijs);
     }
 
 
     public EnkelGereedschap(Deelnemer aanbieder) {
-
-        super(aanbieder);
+        super(0, aanbieder, new GereedschapType(), "");  // Voeg een standaard id toe, of zorg voor een logica om het te genereren
     }
 
     public int getWaarde() {
@@ -53,10 +51,14 @@ public class EnkelGereedschap extends Gereedschap {
     }
 
     @Override
-    public int getDagPrijs() {
-        return this.dagPrijs;
+    public long getDagPrijs() {
+        return dagPrijs;
     }
 
+    @Override
+    public long getWaarborg() {
+        return type.getWaarborg();
+    }
 
     public void setDagPrijs(int dagPrijs) {
         this.dagPrijs = dagPrijs;

@@ -5,6 +5,7 @@ import be.kdg.se2.shareit.domain.gebruiker.Gebruiker;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class GereedschapSet extends Gereedschap {
     private List<Gereedschap> gereedschappen = new ArrayList<>();
@@ -13,18 +14,26 @@ public class GereedschapSet extends Gereedschap {
         super(id, aanbieder, type, beschrijving);
     }
 
-    public GereedschapSet(Deelnemer aanbieder) {
-        super(aanbieder);
+    public GereedschapSet(Deelnemer aanbieder, GereedschapType type, String beschrijving) {
+        super(0, aanbieder, type, beschrijving);  // Stel 'id' in op 0 of een andere standaardwaarde
     }
 
     @Override
-    public int getDagPrijs() {
-        int totaalGereedschappPris = 0;
+    public long getDagPrijs() {
+        long totaalGereedschappPris = 0;
         for (Gereedschap gereedschap : gereedschappen) {
-            int gereedschapPrijs = gereedschap.getDagPrijs();
-                    totaalGereedschappPris += gereedschapPrijs;
+            totaalGereedschappPris += gereedschap.getDagPrijs();
         }
         return totaalGereedschappPris;
+    }
+
+    @Override
+    public long getWaarborg() {
+        long totaalWaarborg = 0;
+        for (Gereedschap gereedschap : gereedschappen) {
+            totaalWaarborg += gereedschap.getWaarborg();
+        }
+        return totaalWaarborg;
     }
 
     public void add(Gereedschap g){
@@ -36,5 +45,11 @@ public class GereedschapSet extends Gereedschap {
 
     }
 
+    public List<Gereedschap> getGereedschappen() {
+        return gereedschappen;
+    }
 
+    public char[] getBeschrijving() {
+        return beschrijving.toCharArray();
+    }
 }
